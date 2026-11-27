@@ -36,11 +36,13 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             build
-
+            
       - name: Package IPA
         run: |
+          APP="build/Build/Products/Release-iphoneos/Dashcam.app"
+          chmod 755 "$APP/Frameworks/MWDATInputs.framework/MWDATInputs"
           mkdir Payload
-          cp -R build/Build/Products/Release-iphoneos/Dashcam.app Payload/
+          cp -R "$APP" Payload/
           zip -r Dashhound-unsigned.ipa Payload
 
       - name: Upload IPA
